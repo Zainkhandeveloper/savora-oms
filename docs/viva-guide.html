@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Savora - HCI Viva Guide</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 1.42; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 18pt; margin: 0; color: #4c1d95; }
+  .sub { font-size: 10pt; color: #444; margin: 2px 0 0; }
+  h2 { font-size: 11.5pt; color: #fff; background: #5b21b6; padding: 4px 8px; margin: 12px 0 6px; border-radius: 3px; break-after: avoid; }
+  h3 { font-size: 10.2pt; margin: 8px 0 2px; color: #4c1d95; break-after: avoid; }
+  p { margin: 3px 0; }
+  ul, ol { margin: 2px 0 3px 18px; padding: 0; }
+  li { margin: 1px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #bbb; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #ede9fe; }
+  .head { border-bottom: 2px solid #5b21b6; padding-bottom: 6px; }
+  .box { border: 1px solid #c4b5fd; background: #f5f3ff; border-radius: 4px; padding: 5px 9px; margin: 5px 0; break-inside: avoid; }
+  .tip { border-left: 4px solid #f59e0b; background: #fffbeb; padding: 4px 9px; margin: 5px 0; break-inside: avoid; }
+  .concept { break-inside: avoid; margin-bottom: 4px; }
+  .show { color: #065f46; }
+  .q { font-weight: 600; margin-top: 3px; }
+  kbd { border: 1px solid #999; border-radius: 3px; padding: 0 4px; font-size: 8.8pt; background: #f4f4f4; }
+  .cols { display: flex; gap: 14px; }
+  .cols > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Savora: HCI Viva Guide</h1>
+  <p class="sub">CSC365 Human-Computer Interaction &middot; Team: Zain ul Abidee Khan, Mobeen Ali Shah, Syed Ajwad Raza Shah</p>
+</div>
+
+<h2>1. Our project in simple words</h2>
+<p><b>Savora</b> is a restaurant website. Customers order food online. The kitchen, waiters, cashier and admin each have their own screen to handle those orders.</p>
+<p>We took a working app and <b>improved it with HCI principles</b>. We made it easier, safer and usable by everyone: old people, colour-blind people, people with weak eyesight, and people who can't use a mouse.</p>
+<div class="box"><b>One-line answer if the teacher asks "What did you do?"</b><br>
+&ldquo;We studied our users with personas and PACT, found the problems with Nielsen's heuristics and an accessibility scan, then fixed 43 problems using Norman's principles, Shneiderman's rules and Universal Design. We also added an accessibility panel with colour-blind modes, text size, read aloud and voice control.&rdquo;</div>
+
+<h2>2. Tech stack (what we used and why)</h2>
+<table>
+  <tr><th style="width:21%">Technology</th><th style="width:40%">What it is (easy words)</th><th>Why we used it</th></tr>
+  <tr><td><b>Next.js 16</b></td><td>A framework for building websites with React. It makes pages on the server.</td><td>Pages load fast and arrive already filled with content.</td></tr>
+  <tr><td><b>React 19</b></td><td>A library for building the screen out of small reusable parts (components).</td><td>One button or badge is built once and looks the same everywhere (consistency).</td></tr>
+  <tr><td><b>TypeScript</b></td><td>JavaScript with types, so many mistakes are caught before running.</td><td>Fewer bugs.</td></tr>
+  <tr><td><b>Tailwind CSS</b></td><td>A quick way to style the page with small class names.</td><td>Same sizes, colours and spacing on every page. Easy dark mode.</td></tr>
+  <tr><td><b>shadcn/ui + Radix</b></td><td>Ready-made accessible parts: dialogs, switches, menus.</td><td>They already work with the keyboard and screen readers.</td></tr>
+  <tr><td><b>Supabase</b></td><td>An online database plus login system.</td><td>Stores users, menu and orders. Gives each role its own access.</td></tr>
+  <tr><td><b>Zustand</b></td><td>Keeps data in the browser, such as the cart.</td><td>The cart is remembered even after refreshing.</td></tr>
+  <tr><td><b>GSAP + ScrollTrigger</b></td><td>An animation library. ScrollTrigger runs animations as you scroll.</td><td>Animations that give feedback (dish flies into the cart).</td></tr>
+  <tr><td><b>React Bits</b></td><td>A collection of ready animated components.</td><td>Spotlight cards, magnetic buttons, click sparks, animated text.</td></tr>
+  <tr><td><b>Web Speech API</b></td><td>Built into the browser. It can <b>listen</b> (voice commands) and <b>speak</b> (read aloud).</td><td>Voice control and read aloud, with no extra cost.</td></tr>
+  <tr><td><b>Web Audio API</b></td><td>Built into the browser. It makes sounds from code.</td><td>Click, success and error sounds, and the kitchen chime, with no sound files.</td></tr>
+  <tr><td><b>axe-core</b></td><td>A tool that checks a page for accessibility mistakes.</td><td>Proved our work: 3&ndash;5 issues per page went to 0.</td></tr>
+  <tr><td><b>sonner</b></td><td>Small pop-up messages (toasts).</td><td>Feedback after every action, with Undo buttons.</td></tr>
+</table>
+
+<h2>3. Before the viva: checklist</h2>
+<ul>
+  <li>Open the project folder in VS Code, run <code>npm run dev</code>, then open <b>http://localhost:3000</b> in <b>Chrome or Edge</b> (voice only works there).</li>
+  <li>Check the internet is on (database and voice need it) and the microphone is allowed.</li>
+  <li>Keep the laptop sound on. Sound effects are off by default: turn them on in the accessibility panel.</li>
+  <li>Demo accounts are shown on the login page: <code>customer@demo.com</code>, <code>kitchen@demo.com</code>, <code>waiter@demo.com</code>, <code>admin@demo.com</code> (password <code>Demo1234!</code>). Test them the day before.</li>
+  <li>Keep this guide and the 2-page scope document printed.</li>
+</ul>
+
+<h2>4. HCI concepts: meaning, where it is, how to show it</h2>
+<p>For each concept: <b>what it means</b> in easy words, <b>where</b> it is in Savora, and <span class="show"><b>how to show it</b></span> live.</p>
+
+<h3>4.1 Norman's design principles</h3>
+<table>
+  <tr><th style="width:15%">Principle</th><th style="width:30%">Meaning</th><th style="width:27%">In Savora</th><th>How to show it</th></tr>
+  <tr><td><b>Visibility</b></td><td>The user can see what they can do and what is happening.</td><td>Order timeline with a "Now" marker; cart count; loading skeletons.</td><td class="show">Place an order, open its tracking page, point at the glowing current step.</td></tr>
+  <tr><td><b>Feedback</b></td><td>Every action gets a clear reply.</td><td>Toast after each action; dish flies into the cart; "+1"; heart burst; confetti.</td><td class="show">Menu &rarr; click <b>Add to cart</b>. Show the flying dish, the toast and the cart number.</td></tr>
+  <tr><td><b>Constraints</b></td><td>Stop the user doing the wrong thing.</td><td>"&minus;" is disabled at quantity 1; out-of-stock dishes can't be added.</td><td class="show">Cart &rarr; try pressing "&minus;" at 1.</td></tr>
+  <tr><td><b>Mapping</b></td><td>Controls clearly match their result.</td><td>Category links open that category; table status picker with icons.</td><td class="show">Home &rarr; click a category card &rarr; menu opens on it.</td></tr>
+  <tr><td><b>Consistency</b></td><td>Same things look and work the same everywhere.</td><td>One status badge, one button style, one confirm dialog for the whole app.</td><td class="show">Show the same status badge on tracking, kitchen and admin pages.</td></tr>
+  <tr><td><b>Affordance</b></td><td>Things look like what they do.</td><td>Buttons look pressable, the hand cursor on all buttons, category chips are real buttons.</td><td class="show">Hover over any button: the hand cursor and the ripple show it is clickable.</td></tr>
+</table>
+
+<h3>4.2 Shneiderman's 8 Golden Rules</h3>
+<table>
+  <tr><th style="width:24%">Rule</th><th>In Savora (and how to show it)</th></tr>
+  <tr><td>Strive for consistency</td><td>Shared components used on every page (see above).</td></tr>
+  <tr><td>Shortcuts for frequent users</td><td>Keyboard shortcuts: <kbd>Alt</kbd>+<kbd>A</kbd> panel, <kbd>/</kbd> search, <kbd>Alt</kbd>+<kbd>R</kbd> read page, <kbd>Alt</kbd>+<kbd>V</kbd> voice, <kbd>?</kbd> help. <span class="show">Press <kbd>/</kbd> on the menu page.</span></td></tr>
+  <tr><td>Informative feedback</td><td>Toasts, sounds, animations, "Showing 12 dishes" count.</td></tr>
+  <tr><td>Dialogs that yield closure</td><td>Checkout has "Step 1, 2, 3 of 3", and a clear "Order placed" end. <span class="show">Go through checkout.</span></td></tr>
+  <tr><td>Prevent errors</td><td>"Start a new cart?" dialog before emptying the cart; cashier confirms the exact amount. <span class="show">Add dishes from two different restaurants.</span></td></tr>
+  <tr><td>Easy reversal of actions</td><td><b>Undo</b> after removing from the cart, changing a table, or marking food ready. <span class="show">Remove a cart item &rarr; press Undo.</span></td></tr>
+  <tr><td>User in control</td><td>The accessibility panel: the user decides text size, colours, motion, sound. Esc closes menus.</td></tr>
+  <tr><td>Reduce short-term memory load</td><td>Visible labels, live password checklist, total shown on the pay button.</td></tr>
+</table>
+
+<h3>4.3 Nielsen's 10 Usability Heuristics (our evaluation method)</h3>
+<p>We used these 10 rules to <b>find problems</b> (a heuristic evaluation). Examples we can explain:</p>
+<ul>
+  <li><b>#1 Visibility of system status:</b> loading skeletons and live order status, instead of a blank screen.</li>
+  <li><b>#2 Match with the real world:</b> "Accept order" instead of the database word "confirmed".</li>
+  <li><b>#3 User control and freedom:</b> Undo buttons and Cancel in every dialog.</li>
+  <li><b>#5 Error prevention:</b> confirm dialogs that name the item, for example "Delete Chicken Biryani?".</li>
+  <li><b>#6 Recognition rather than recall:</b> the password rules are shown while you type.</li>
+  <li><b>#9 Help users recover from errors:</b> "fetch failed" became "We can't reach the server. Check your internet" plus a <b>Try again</b> button.</li>
+</ul>
+
+<h3>4.4 Universal Design and accessibility (our biggest part)</h3>
+<p><b>Meaning:</b> design the product so the <b>widest range of people</b> can use it, without a special version. We followed <b>WCAG 2.2 AA</b>, the world standard for web accessibility.</p>
+<table>
+  <tr><th style="width:17%">User group</th><th style="width:40%">What we built</th><th>How to show it</th></tr>
+  <tr><td><b>Colour-blind</b></td><td>3 colour palettes (red-green, blue-yellow, mono); a simulator that shows the site as a colour-blind person sees it; status always has an icon + text, not colour only.</td><td class="show">Press <kbd>Alt</kbd>+<kbd>A</kbd> &rarr; "Preview as colour blind" &rarr; choose Deuteranopia. Then set "Colour-blind friendly colours" to red-green and show that green changes to blue.</td></tr>
+  <tr><td><b>Low vision / older</b></td><td>Text size 100/115/130%, high contrast, wider spacing, big cursor, reading guide, read page aloud.</td><td class="show">Panel &rarr; text 130% + high contrast + reading guide. Then press <kbd>Alt</kbd>+<kbd>R</kbd>.</td></tr>
+  <tr><td><b>Blind (screen reader)</b></td><td>Labels on every field and button, skip link, one heading per page, live announcements.</td><td class="show">Press <kbd>Tab</kbd> once on any page: "Skip to main content" appears.</td></tr>
+  <tr><td><b>Deaf / hard of hearing</b></td><td>Every sound also has a visible message (kitchen chime + toast + NEW badge).</td><td class="show">Explain using the kitchen board.</td></tr>
+  <tr><td><b>Motor (hand) problems</b></td><td>Full keyboard use; 44px buttons; voice commands.</td><td class="show"><kbd>Alt</kbd>+<kbd>V</kbd> &rarr; say <b>"search biryani"</b>, then <b>"go to cart"</b>, then <b>"dark mode"</b>.</td></tr>
+  <tr><td><b>Motion sensitivity</b></td><td>"Reduce motion" switch turns off every animation; the device setting is also respected.</td><td class="show">Panel &rarr; turn on Reduce motion &rarr; add to cart again (no flying).</td></tr>
+</table>
+
+<h3>4.5 Laws of UX</h3>
+<ul>
+  <li><b>Fitts's Law:</b> big and close targets are faster to hit. All buttons are at least 44px; kitchen buttons are extra large because cooks look from 2 metres away.</li>
+  <li><b>Hick's Law:</b> more choices = slower decisions. Checkout is split into 3 small steps; the menu has category filters.</li>
+  <li><b>Jakob's Law:</b> users expect your site to work like other sites. The cart is at the top right, the logo goes home, search is at the top.</li>
+</ul>
+
+<h3>4.6 Cognitive aspects</h3>
+<ul>
+  <li><b>Attention:</b> new kitchen orders glow and get a NEW badge so cooks notice them.</li>
+  <li><b>Memory / recognition over recall:</b> users choose from visible options instead of remembering. Search has a visible label; demo accounts are listed on the login page.</li>
+  <li><b>Reading:</b> plain short sentences, reading guide, read aloud.</li>
+</ul>
+
+<h3>4.7 Personas, scenarios and PACT</h3>
+<p><b>Persona</b> = a made-up but realistic user. <b>PACT</b> = People, Activities, Contexts, Technologies.</p>
+<table>
+  <tr><th style="width:30%">Persona</th><th>Problem &rarr; our solution</th></tr>
+  <tr><td><b>Ayesha</b>, 22, student, in a hurry on her phone</td><td>Needs speed &rarr; fast pages, voice search, quick add-to-cart with feedback.</td></tr>
+  <tr><td><b>Mr. Rashid</b>, 64, low vision, new to technology</td><td>Can't read small text &rarr; text size, high contrast, read aloud, confirm at every step.</td></tr>
+  <tr><td><b>Bilal</b>, 30, cook, noisy kitchen, greasy hands</td><td>Can't hear or touch much &rarr; visible alerts with sound, large buttons, voice commands.</td></tr>
+  <tr><td><b>Sana</b>, 27, waiter, colour-blind</td><td>Can't tell red from green &rarr; red-green palette, icons + text on every status.</td></tr>
+</table>
+<p><b>Scenario example:</b> &ldquo;Bilal hears a chime but his hands are dirty. He sees the glowing NEW order from across the kitchen and presses the big <b>Start cooking</b> button.&rdquo;</p>
+
+<h3>4.8 Conceptual model, metaphors and interaction types</h3>
+<ul>
+  <li><b>Conceptual model:</b> the app follows a real restaurant: menu &rarr; cart &rarr; checkout &rarr; tracking.</li>
+  <li><b>Metaphors:</b> shopping <b>cart</b>, kitchen <b>ticket board</b>, <b>table map</b>, <b>heart</b> for favourites.</li>
+  <li><b>Interaction types:</b> <i>instructing</i> (clicking buttons), <i>conversing</i> (voice commands, read aloud), <i>manipulating</i> (quantity buttons, table status picker), <i>exploring</i> (browsing the menu).</li>
+</ul>
+
+<h3>4.9 Multimodal interaction</h3>
+<p>Using <b>more than one sense</b>. Savora gives information by <b>sight</b> (text, icons, animation), <b>sound</b> (effects, chime) and <b>speech</b> (read aloud, voice commands). If one sense is missing, another still works.</p>
+
+<h3>4.10 Meaningful animation (not just decoration)</h3>
+<table>
+  <tr><th style="width:30%">Animation</th><th>HCI reason</th></tr>
+  <tr><td>Dish flies into the cart</td><td>Feedback + mapping: shows <b>what</b> happened and <b>where</b> it went.</td></tr>
+  <tr><td>Current order step glows, line fills</td><td>Visibility of system status.</td></tr>
+  <tr><td>New kitchen orders glow</td><td>Attention: gets the cook's eye.</td></tr>
+  <tr><td>Confetti after ordering</td><td>Closure: a clear, happy end to the task.</td></tr>
+  <tr><td>Sections slide in on scroll, numbers count up</td><td>Guides attention down the page.</td></tr>
+  <tr><td>Reduce motion switch</td><td>User control: anyone can turn it all off.</td></tr>
+</table>
+
+<h3>4.11 Data visualisation</h3>
+<p>Admin charts have a <b>text summary</b> and a <b>"Show the numbers as a table"</b> button, so blind and colour-blind users get the same information. <span class="show">Log in as admin &rarr; Overview.</span></p>
+
+<h3>4.12 Evaluation methods</h3>
+<ul>
+  <li><b>Heuristic evaluation (done):</b> we checked every page against Nielsen's 10 heuristics.</li>
+  <li><b>Automatic accessibility testing (done):</b> axe-core on 12 public pages: <b>before 3&ndash;5 issues per page, after 0</b>.</li>
+  <li><b>Scripted tests (done):</b> keyboard Tab walk, 320px phone width, 200% text, button size measuring.</li>
+  <li><b>Cognitive walkthrough (how to explain it):</b> go through a task such as "order food" step by step and ask at each step "will the user know what to do next, and will they see that it worked?". Our checkout step labels and toasts answer these questions.</li>
+  <li><b>User testing, controlled experiment, A/B testing (future work):</b> test 3&ndash;5 real users, measure time and errors, compare old vs new checkout.</li>
+</ul>
+
+<h2>5. 10-minute demo script</h2>
+<ol>
+  <li><b>Home page (1 min):</b> scroll slowly: animated sections, real numbers counting up, the "How it works" section sliding sideways.</li>
+  <li><b>Dark mode (30 s):</b> click the sun/moon button: the new theme spreads in a circle.</li>
+  <li><b>Menu (2 min):</b> press <kbd>/</kbd> and search. Filter by category. <b>Add to cart</b>: feedback. Add from another restaurant: <b>"Start a new cart?"</b> (error prevention).</li>
+  <li><b>Cart and checkout (2 min):</b> remove an item &rarr; <b>Undo</b>. Show "&minus;" disabled at 1. Go through <b>Step 1, 2, 3</b>. Place the order: confetti. Tracking page: glowing current step.</li>
+  <li><b>Accessibility panel (3 min):</b> <kbd>Alt</kbd>+<kbd>A</kbd>. Colour-blind preview, then the palette. Text 130%, high contrast, reading guide. Read aloud (<kbd>Alt</kbd>+<kbd>R</kbd>). Voice: "search biryani", "go to cart", "dark mode". Reduce motion. Reset.</li>
+  <li><b>Kitchen (1 min):</b> log in as kitchen: NEW badges, large buttons, waiting time, "Back to preparing" (undo).</li>
+  <li><b>Close (30 s):</b> &ldquo;Every feature is linked to a persona and an HCI principle.&rdquo;</li>
+</ol>
+
+<h2>6. Likely viva questions and short answers</h2>
+<p class="q">Q: What is HCI?</p>
+<p>The study of how people use computers, and how to design systems that are easy, effective and pleasant for them.</p>
+<p class="q">Q: What is usability? Name the usability goals.</p>
+<p>How easily users reach their goal. Goals: effectiveness, efficiency, safety, utility, learnability, memorability.</p>
+<p class="q">Q: What is the difference between usability and user experience (UX)?</p>
+<p>Usability = can the user do the task easily. UX = how the user <b>feels</b> while doing it (fun, trust, satisfaction). Our animations and confetti help UX; Undo and clear errors help usability.</p>
+<p class="q">Q: How did you find the problems?</p>
+<p>Heuristic evaluation with Nielsen's 10 heuristics, an axe-core scan, keyboard and phone-size tests, and personas/PACT to think as real users.</p>
+<p class="q">Q: How do you help colour-blind users?</p>
+<p>Nothing uses colour alone: every status has an icon and text. Users can also pick a colour-blind palette, and we can preview the site through a colour-blind simulator.</p>
+<p class="q">Q: Why do you need both sound and visual alerts in the kitchen?</p>
+<p>PACT: the kitchen is noisy, and some users are deaf. Giving the same information two ways (multimodal) means no one misses an order.</p>
+<p class="q">Q: Aren't animations bad for accessibility?</p>
+<p>They can be. So each animation has a purpose (feedback, status), and the user can turn them all off with "Reduce motion". We also follow the device's reduced-motion setting.</p>
+<p class="q">Q: What is WCAG? What level did you target?</p>
+<p>Web Content Accessibility Guidelines. We targeted level AA (version 2.2): contrast, labels, keyboard use, target size and more.</p>
+<p class="q">Q: What is Fitts's Law and where did you use it?</p>
+<p>Bigger and closer targets are quicker to click. All buttons are at least 44px; kitchen buttons are extra large.</p>
+<p class="q">Q: Give one example of error prevention and one of error recovery.</p>
+<p>Prevention: "Start a new cart?" before the cart is emptied. Recovery: an error panel in plain English with a Try again button, and Undo.</p>
+<p class="q">Q: How does voice control work?</p>
+<p>The browser's Web Speech API turns speech into text. We match the text to commands like "search", "go to cart", "dark mode". It works in Chrome and Edge.</p>
+<p class="q">Q: What would you do next?</p>
+<p>Test with 3&ndash;5 real users (time and errors), run an A/B test on checkout, check dark-mode contrast with axe, and add voice support for more browsers.</p>
+
+<h2>7. Be honest about limits (teachers like this)</h2>
+<ul>
+  <li>We have not yet tested with real users; this is our next step.</li>
+  <li>Voice commands work only in Chrome and Edge (the other browsers don't support it yet).</li>
+  <li>Some admin forms still show errors as pop-ups instead of next to each field.</li>
+  <li>Dark-mode contrast has not been checked with axe yet.</li>
+</ul>
+
+<h2>8. Mini glossary</h2>
+<div class="cols">
+  <div>
+    <ul>
+      <li><b>Accessibility (a11y):</b> usable by people with disabilities.</li>
+      <li><b>Affordance:</b> a thing's look shows how to use it.</li>
+      <li><b>Heuristic:</b> a rule of thumb used to check a design.</li>
+      <li><b>Persona:</b> a realistic made-up user.</li>
+      <li><b>PACT:</b> People, Activities, Contexts, Technologies.</li>
+    </ul>
+  </div>
+  <div>
+    <ul>
+      <li><b>Toast:</b> a small message that pops up and goes away.</li>
+      <li><b>Skeleton:</b> grey placeholder boxes while loading.</li>
+      <li><b>Screen reader:</b> reads the screen aloud for blind users.</li>
+      <li><b>Deuteranopia:</b> red-green colour blindness.</li>
+      <li><b>WCAG:</b> the web accessibility standard.</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

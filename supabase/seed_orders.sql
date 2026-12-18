@@ -1,0 +1,13 @@
+-- Optional: sample orders after demo users exist.
+-- Replace CUSTOMER_UUID with customer@demo.com profile id from auth.users / profiles.
+
+-- Example (uncomment and set UUID):
+-- INSERT INTO public.orders (
+--   order_number, user_id, customer_name, customer_email, customer_phone,
+--   type, status, subtotal, tax, delivery_fee, discount, total,
+--   payment_method, payment_status, priority
+-- ) VALUES (
+--   'SV1001', 'CUSTOMER_UUID', 'Alex Johnson', 'customer@demo.com', '+15550101',
+--   'dine-in', 'confirmed', 1800, 144, 0, 0, 1944,
+--   'card', 'paid', 'normal'
+-- );

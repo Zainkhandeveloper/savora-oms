@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Savora - HCI Scope Document</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 17pt; margin: 0; color: #4c1d95; }
+  .sub { font-size: 10pt; color: #444; margin: 2px 0 0; }
+  h2 { font-size: 11pt; color: #fff; background: #5b21b6; padding: 3px 8px; margin: 10px 0 5px; border-radius: 3px; }
+  h3 { font-size: 9.8pt; margin: 6px 0 2px; color: #4c1d95; }
+  p { margin: 3px 0; }
+  ul { margin: 2px 0 2px 16px; padding: 0; }
+  li { margin: 1px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3px 0; }
+  th, td { border: 1px solid #bbb; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #ede9fe; }
+  .head { border-bottom: 2px solid #5b21b6; padding-bottom: 6px; }
+  .members td { height: 20px; }
+  .cols { display: flex; gap: 14px; }
+  .cols > div { flex: 1; }
+  .page2 { break-before: page; }
+  .note { font-size: 8.6pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>1. Savora: An Accessible Restaurant Ordering &amp; Management System</h1>
+  <p class="sub">CSC365 Human-Computer Interaction &middot; Semester Project &middot; HCI Scope Document</p>
+</div>
+
+<h2>2. Group Members</h2>
+<table class="members">
+  <tr><th style="width:6%">#</th><th style="width:54%">Name</th><th style="width:40%">Roll No.</th></tr>
+  <tr><td>1</td><td>Zain ul Abidee Khan</td><td></td></tr>
+  <tr><td>2</td><td>Mobeen Ali Shah</td><td></td></tr>
+  <tr><td>3</td><td>Syed Ajwad Raza Shah</td><td></td></tr>
+</table>
+
+<h2>3. Scope</h2>
+<p>Savora is a web app for restaurants. Customers order food online, and staff (kitchen, waiters, cashier, admin) manage those orders on their own screens. Our goal was to take a working app and <b>redesign it using HCI principles</b> so that it is easy, safe and accessible for everyone, including older users, colour-blind users and people with low vision.</p>
+<p><b>Target users (personas):</b> Ayesha, 22, a student ordering in a hurry on her phone &middot; Mr. Rashid, 64, low vision and little tech experience &middot; Bilal, 30, a cook in a noisy kitchen with greasy hands &middot; Sana, 27, a colour-blind waiter (deuteranopia).</p>
+<div class="cols">
+  <div>
+    <h3>In scope</h3>
+    <ul>
+      <li>All customer, staff and admin screens (43 HCI fixes)</li>
+      <li>An accessibility panel (colour-blind modes, text size, voice, sound)</li>
+      <li>Dark and light mode</li>
+      <li>Meaningful animations that give feedback</li>
+      <li>Speed improvements</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Out of scope (future work)</h3>
+    <ul>
+      <li>Testing with real users and a controlled experiment</li>
+      <li>A/B test of old vs new checkout</li>
+      <li>Mobile app (Android / iOS)</li>
+      <li>Voice commands in Firefox and Safari (browser limit)</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4. Functional Requirements</h2>
+<table>
+  <tr><th style="width:17%">User</th><th>The system shall let the user...</th></tr>
+  <tr><td><b>Customer</b></td><td>Sign up, log in and reset the password (with a live password checklist) &middot; browse restaurants and the menu, search and filter by category &middot; add dishes to the cart, change quantity, remove with <b>Undo</b> &middot; check out in <b>3 clear steps</b> (order type, details, payment) &middot; track the order live &middot; save favourite dishes and addresses</td></tr>
+  <tr><td><b>Kitchen</b></td><td>See new orders with a sound, a named alert and a <b>NEW</b> badge &middot; start cooking and mark ready with large buttons &middot; undo a mistake ("Back to preparing") &middot; see waiting time and "running late" warnings</td></tr>
+  <tr><td><b>Waiter / Cashier</b></td><td>Accept, reject (with confirmation) and serve orders &middot; set table status (Free, Occupied, Reserved, Cleaning) with Undo &middot; mark an order as paid after confirming the exact amount &middot; print receipts</td></tr>
+  <tr><td><b>Admin</b></td><td>Manage the menu, staff, users, stock, coupons, payments and settings &middot; view reports and charts, each with a text summary and a table view</td></tr>
+  <tr><td><b>Everyone</b><br>(Accessibility panel, Alt+A)</td><td>Choose a colour-blind palette (red-green, blue-yellow, mono) and preview the site as a colour-blind user sees it &middot; change text size (100/115/130%), spacing, contrast and cursor size &middot; turn on a reading guide &middot; hear sound effects and have alerts and pages <b>read aloud</b> &middot; control the site by <b>voice</b> ("search biryani", "go to cart", "dark mode") &middot; use keyboard shortcuts &middot; switch dark/light mode &middot; turn off animations</td></tr>
+</table>
+
+<div class="page2"></div>
+
+<h2>5. Non-Functional Requirements</h2>
+<table>
+  <tr><th style="width:20%">Requirement</th><th>How Savora meets it</th></tr>
+  <tr><td><b>Usability</b></td><td>Plain words instead of technical words ("Accept order", not "confirmed"). Every action gives feedback. Clear loading, empty and error screens with a <b>Try again</b> button.</td></tr>
+  <tr><td><b>Accessibility</b></td><td>Follows WCAG 2.2 AA. The axe-core scan went from 3&ndash;5 issues per page to <b>0 issues</b> on 12 public pages. Full keyboard use, skip link, screen-reader labels, and nothing is shown by colour alone.</td></tr>
+  <tr><td><b>Physical ease</b></td><td>All buttons and inputs are at least 44px tall, so they are easy to tap.</td></tr>
+  <tr><td><b>Responsiveness</b></td><td>Works on phones, tablets and desktops, down to 320px wide and at 200% text size.</td></tr>
+  <tr><td><b>Performance</b></td><td>Pages are pre-built and cached; images are compressed (one went from 174 KB to 26 KB); about 60 KB less JavaScript per page.</td></tr>
+  <tr><td><b>Reliability</b></td><td>Errors are explained in plain English and can be recovered from. Risky actions ask for confirmation first.</td></tr>
+  <tr><td><b>User control</b></td><td>All accessibility settings are remembered and can be reset. Animations respect the device's "reduce motion" setting.</td></tr>
+  <tr><td><b>Security</b></td><td>Each role (customer, waiter, kitchen, cashier, admin) sees only its own pages.</td></tr>
+</table>
+
+<h2>6. HCI Principles &amp; Concepts We Present</h2>
+<table>
+  <tr><th style="width:24%">Principle / Concept</th><th>Where you can see it in Savora</th></tr>
+  <tr><td><b>Norman: Visibility &amp; Feedback</b></td><td>Live order timeline with a "Now" marker; toast after every action; the dish flies into the cart and the cart count pops; confetti when an order is placed.</td></tr>
+  <tr><td><b>Norman: Constraints, Mapping, Affordance, Consistency</b></td><td>"&minus;" is disabled at quantity 1; category chips are real buttons; one unique icon per menu item; the same status badge on every screen.</td></tr>
+  <tr><td><b>Shneiderman's Golden Rules</b></td><td>Prevent errors ("Start a new cart?" dialog); easy reversal (Undo on remove, tables, kitchen); closure (Step 1, 2, 3 of 3 at checkout); shortcuts (Alt+A, /, Alt+R, Alt+V).</td></tr>
+  <tr><td><b>Nielsen's Heuristics</b></td><td>Used to evaluate the app. Example: #9 &ldquo;help users recover from errors&rdquo;: "fetch failed" became a plain message with Try again.</td></tr>
+  <tr><td><b>Universal Design</b></td><td>Colour-blind palettes and simulator; text size and contrast; read aloud; voice control; big cursor; status always shown by icon + text + colour.</td></tr>
+  <tr><td><b>Fitts's Law &amp; Hick's Law</b></td><td>44px buttons; large kitchen buttons seen from 2 metres; few, clearly grouped choices at checkout.</td></tr>
+  <tr><td><b>Cognitive aspects</b></td><td>Recognition over recall: visible search label, live password checklist, demo accounts in their own box.</td></tr>
+  <tr><td><b>Personas, Scenarios &amp; PACT</b></td><td>Each change is linked to a persona: voice commands help Bilal (greasy hands), the red-green palette helps Sana, larger text and read aloud help Mr. Rashid.</td></tr>
+  <tr><td><b>Conceptual model &amp; metaphors</b></td><td>Follows a real restaurant: menu &rarr; cart &rarr; checkout &rarr; tracking; kitchen "ticket" board; table map.</td></tr>
+  <tr><td><b>Multimodal interaction</b></td><td>Information comes by sight, sound and speech: the kitchen chime always comes with a visible alert, so deaf users do not miss it.</td></tr>
+  <tr><td><b>Data visualisation</b></td><td>Admin charts have text summaries and a "Show the numbers as a table" option.</td></tr>
+</table>
+<p class="note"><b>Tech stack:</b> Next.js 16, React 19, TypeScript, Tailwind CSS, Supabase, GSAP (animations), Web Speech API (voice and read aloud).</p>
+
+</body>
+</html>
