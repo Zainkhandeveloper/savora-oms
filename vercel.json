@@ -1,18 +1,5 @@
 {
-  "services": {
-    "savora-oms": {
-      "root": ".",
-      "framework": "nextjs",
-      "buildCommand": "npm ci --include=dev && npm run build"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": {
-        "type": "service",
-        "service": "savora-oms"
-      }
-    }
-  ]
+  "framework": "nextjs",
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build"
 }
